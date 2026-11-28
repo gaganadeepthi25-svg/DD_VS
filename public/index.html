@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DDVS – Digital Document Verification System</title>
+    <style>
+      /* DDVS theme: navy + gold, classic serif headings */
+      :root {
+        --navy: #12345a;
+        --navy2: #1d4f86;
+        --blue: #2563eb;
+        --gold: #b8963e;
+        --bg: #f4f7fb;
+        --ok: #16a34a;
+        --warn: #f59e0b;
+        --err: #dc2626;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.6 'Segoe UI',
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: #1e293b;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      h1,
+      h3,
+      h4 {
+        font-family: Georgia, 'Times New Roman', serif;
+        color: var(--navy);
+        margin: 0.2em 0 0.5em;
+      }
+      header {
+        background: linear-gradient(90deg, var(--navy), var(--navy2));
+        color: #fff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 28px;
+        box-shadow: 0 2px 8px #0003;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-right: auto;
+      }
+      .logo {
+        font-size: 30px;
+      }
+      .brand b {
+        font:
+          700 22px Georgia,
+          serif;
+        letter-spacing: 2px;
+        display: block;
+        line-height: 1.1;
+      }
+      .brand small {
+        color: #e7d9a8;
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      main {
+        max-width: 1040px;
+        width: 100%;
+        margin: 26px auto;
+        padding: 0 16px;
+        flex: 1;
+      }
+      .hero {
+        background: linear-gradient(135deg, var(--navy), var(--navy2));
+        color: #fff;
+        border-radius: 12px;
+        padding: 44px 34px;
+        margin-bottom: 22px;
+        box-shadow: 0 6px 18px #12345a33;
+      }
+      .hero h1 {
+        color: #fff;
+        font-size: 34px;
+        margin: 0 0 10px;
+      }
+      .hero p {
+        font-size: 17px;
+        color: #dbe7f5;
+        margin: 0;
+        max-width: 640px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px #12345a14;
+      }
+      button,
+      .btn {
+        background: var(--navy);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 9px 16px;
+        cursor: pointer;
+        font: inherit;
+        transition: 0.15s;
+      }
+      button:hover {
+        background: var(--blue);
+        transform: translateY(-1px);
+      }
+      button.g {
+        background: #e2e8f0;
+        color: #1e293b;
+      }
+      button.ok {
+        background: var(--ok);
+      }
+      button.er {
+        background: var(--err);
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      header button {
+        background: #ffffff1f;
+        border: 1px solid #ffffff40;
+      }
+      header button:hover {
+        background: #ffffff40;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font: inherit;
+        margin: 4px 0 10px;
+        background: #fcfdff;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid #2563eb55;
+        border-color: var(--blue);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+      }
+      .stat {
+        background: #fff;
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 2px 8px #12345a14;
+        color: #475569;
+      }
+      .stat b {
+        font:
+          700 30px Georgia,
+          serif;
+        color: var(--navy);
+        display: block;
+      }
+      .tw {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        background: #eef3fa;
+        color: var(--navy);
+        text-align: left;
+        padding: 10px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      td {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid #e8edf4;
+        white-space: nowrap;
+      }
+      tr:hover td {
+        background: #f8fafd;
+      }
+      .badge {
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .APPROVED,
+      .VALID {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .REJECTED {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .CORRECTION_REQUIRED,
+      .INVALID,
+      .CLARIFY {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .tl {
+        border-left: 3px solid #cbd5e1;
+        padding-left: 16px;
+        margin-left: 6px;
+      }
+      .tl div {
+        margin-bottom: 14px;
+      }
+      small {
+        color: #64748b;
+      }
+      #toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--navy);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        display: none;
+        max-width: 80vw;
+        box-shadow: 0 4px 14px #0004;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .bar {
+        height: 10px;
+        background: linear-gradient(90deg, var(--navy), var(--blue));
+        border-radius: 5px;
+        min-width: 4px;
+      }
+      footer {
+        background: var(--navy);
+        color: #cbd5e1;
+        text-align: center;
+        padding: 16px;
+        font-size: 13px;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding: 10px 14px;
+        }
+        .hero {
+          padding: 26px 20px;
+        }
+        .hero h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">🛡</span>
+        <div><b>DDVS</b><small>DIGITAL DOCUMENT VERIFICATION SYSTEM</small></div>
+      </div>
+      <span id="nav" class="row"></span>
+    </header>
+    <main id="m"></main>
+    <div id="toast"></div>
+    <footer>© DDVS – Digital Document Verification System</footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        m = $('#m');
+      let me = null,
+        svcs = [];
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
+      const fd = (s) => (s ? new Date(s.replace(' ', 'T') + 'Z').toLocaleString() : '');
+      const badge = (s) => `<span class="badge ${s}">${esc(String(s).replace(/_/g, ' '))}</span>`;
+      function toast(t) {
+        const e = $('#toast');
+        e.textContent = t;
+        e.style.display = 'block';
+        setTimeout(() => (e.style.display = 'none'), 3500);
+      }
+      async function api(p, method = 'GET', body) {
+        const r = await fetch('/api' + p, {
+          method,
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'ddvs' },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          if (r.status === 401 && me) {
+            me = null;
+            boot();
+          }
+          throw new Error(j.error || 'Error');
+        }
+        return j;
+      }
+      const act =
+        (f) =>
+        async (...a) => {
+          try {
+            await f(...a);
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+      const staff = () => me && me.role !== 'citizen';
+      async function boot() {
+        try {
+          me = await api('/me');
+        } catch {
+          me = null;
+        }
+        svcs = await api('/services');
+        nav();
+        route();
+      }
+      // Keep the current page in the URL (#/app/5, #/apply, #/alerts) so a browser
+      // refresh returns to the same page instead of the dashboard.
+      const go = (h) => history.replaceState(null, '', h);
+      function dashboard() {
+        go('#/');
+        staff() ? queue() : dash();
+      }
+      function route() {
+        if (!me) return home();
+        const h = location.hash,
+          mm = h.match(/^#\/app\/(\d+)$/);
+        if (mm) return detail(+mm[1]);
+        if (h === '#/alerts') return notifs();
+        if (h === '#/apply' && me.role === 'citizen') return apply();
+        dashboard();
+      }
+      function nav() {
+        $('#nav').innerHTML = me
+          ? `<span>${esc(me.name)} (${me.role.replace('_', ' ')})</span><button onclick="notifs()">🔔 Alerts</button><button onclick="dashboard()">Dashboard</button>${me.role === 'citizen' ? '<button onclick="apply()">Apply</button>' : ''}<button onclick="logout()">Logout</button>`
+          : '';
+      }
+      const logout = act(async () => {
+        await api('/logout', 'POST');
+        go('#/');
+        boot();
+      });
+      function home() {
+        m.innerHTML = `<div class="hero"><h1>Digital Document Verification System</h1><p>Apply for certificate services, submit documents securely and track your application progress.</p></div>
+<div class="grid"><div class="card"><h3>Login</h3><input id="le" placeholder="Email"><input id="lp" type="password" placeholder="Password"><button onclick="login()">Login</button></div>
+<div class="card"><h3>Register as citizen</h3><input id="rn" placeholder="Full name"><input id="re" placeholder="Email"><input id="rph" placeholder="Mobile"><input id="rp" type="password" placeholder="Password (8+ chars)"><button onclick="reg()">Register</button></div></div>
+<div class="card"><h3>Services</h3>${svcs.map((s) => `<p><b>${esc(s.name)}</b> – ${esc(s.info)}<br><small>Required: ${s.docs.map(esc).join(', ')}</small></p>`).join('')}</div>`;
+      }
+      const login = act(async () => {
+        await api('/login', 'POST', { email: $('#le').value, password: $('#lp').value });
+        boot();
+      });
+      const reg = act(async () => {
+        await api('/register', 'POST', {
+          name: $('#rn').value,
+          email: $('#re').value,
+          phone: $('#rph').value,
+          password: $('#rp').value,
+        });
+        toast('Registered. Please login.');
+      });
+      async function dash() {
+        const a = await api('/apps'),
+          c = (f) => a.filter(f).length;
+        m.innerHTML = `<div class="grid">${[
+          ['Total', a.length],
+          [
+            'Under review',
+            c((x) =>
+              ['SUBMITTED', 'OFFICER_ASSIGNED', 'UNDER_VERIFICATION', 'RESUBMITTED'].includes(
+                x.status,
+              ),
+            ),
+          ],
+          ['Correction', c((x) => x.status === 'CORRECTION_REQUIRED')],
+          ['Approved', c((x) => x.status === 'APPROVED')],
+          ['Rejected', c((x) => x.status === 'REJECTED')],
+        ]
+          .map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`)
+          .join('')}</div><br>${table(a)}`;
+      }
+      function table(a) {
+        return `<div class="card tw"><table><tr><th>Application ID</th><th>Service</th>${staff() ? '<th>Applicant</th><th>Officer</th>' : ''}<th>Status</th><th>Updated</th><th></th></tr>${a.map((x) => `<tr><td>${esc(x.ref)}</td><td>${esc(x.service)}</td>${staff() ? `<td>${esc(x.applicant)}</td><td>${esc(x.officer || '')}</td>` : ''}<td>${badge(x.status)}</td><td>${fd(x.updated)}</td><td><button onclick="detail(${x.id})">Open</button></td></tr>`).join('') || '<tr><td>No applications yet.</td></tr>'}</table></div>`;
+      }
+      function apply() {
+        go('#/apply');
+        m.innerHTML = `<div class="card"><h3>New application</h3><label>Service</label><select id="sv" onchange="fields()">${svcs.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><div id="ff"></div><button id="sb" onclick="submitApp()">Submit application</button></div>`;
+        fields();
+      }
+      function fields() {
+        const s = svcs.find((x) => x.id == $('#sv').value);
+        $('#ff').innerHTML =
+          `<label>Purpose</label><input id="pu"><label>Address</label><textarea id="ad"></textarea><h4>Documents (PDF/JPG/PNG, max 2 MB)</h4>${s.docs.map((d, i) => `<label>${esc(d)}</label><input type="file" data-l="${esc(d)}" accept=".pdf,.jpg,.jpeg,.png">`).join('')}`;
+      }
+      const rd = (f) =>
+        new Promise((r) => {
+          const x = new FileReader();
+          x.onload = () => r(x.result.split(',')[1]);
+          x.readAsDataURL(f);
+        });
+      async function collect() {
+        const o = [];
+        for (const i of document.querySelectorAll('input[type=file]'))
+          if (i.files[0])
+            o.push({ label: i.dataset.l, name: i.files[0].name, b64: await rd(i.files[0]) });
+        return o;
+      }
+      const submitApp = act(async () => {
+        const b = $('#sb');
+        b.disabled = true;
+        try {
+          const r = await api('/apps', 'POST', {
+            service_id: +$('#sv').value,
+            data: { purpose: $('#pu').value, address: $('#ad').value },
+            docs: await collect(),
+          });
+          toast('Submitted: ' + r.ref);
+          detail(r.id);
+        } finally {
+          b.disabled = false;
+        }
+      });
+      let curId = null;
+      const detail = act(async (id) => {
+        const a = await api('/apps/' + id);
+        curId = id;
+        go('#/app/' + id);
+        const o = me.role === 'officer',
+          mg = ['dept_admin', 'admin'].includes(me.role),
+          closed = ['APPROVED', 'REJECTED'].includes(a.status);
+        const offs = mg && !closed ? await api('/officers') : [];
+        m.innerHTML = `<div class="card"><button class="g" onclick="dashboard()">← Back</button><h3>${esc(a.ref)} ${badge(a.status)}</h3><p>${esc(a.service)} · Officer: ${esc(a.officer || '')}${a.applicant ? ` · Applicant: ${esc(a.applicant.name)} (${esc(a.applicant.email)})` : ''}</p><p><small>Purpose: ${esc(a.data.purpose)} · Address: ${esc(a.data.address)}</small></p></div>
+ <div class="card tw"><h4>Documents</h4><table>${a.docs.map((d) => `<tr><td>${esc(d.label)} v${d.ver}</td><td><a href="/api/docs/${d.id}/file" target="_blank" rel="noopener">View</a></td><td>${badge(d.result)}</td><td><small>${esc(d.remark || '')}</small></td>${o && a.status !== 'CORRECTION_REQUIRED' && !closed ? `<td class="row"><button class="ok" onclick="vd(${d.id},'VALID')">Valid</button><button class="er" onclick="vd(${d.id},'INVALID')">Invalid</button><button class="g" onclick="vd(${d.id},'CLARIFY')">Clarify</button></td>` : ''}</tr>`).join('')}</table></div>
+ ${
+   me.role === 'citizen' && a.status === 'CORRECTION_REQUIRED'
+     ? `<div class="card"><h4>Upload corrected documents</h4>${a.docs
+         .filter((d) => d.result !== 'VALID')
+         .map((d) => `<label>${esc(d.label)}</label><input type="file" data-l="${esc(d.label)}">`)
+         .join('')}<button onclick="resub(${a.id})">Resubmit</button></div>`
+     : ''
+ }
+ ${mg && !closed ? `<div class="card"><h4>Assign officer</h4><div class="row"><select id="of" style="width:auto">${offs.map((x) => `<option value="${x.id}">${esc(x.name)} (${x.load} open)</option>`).join('')}</select><button onclick="asg(${a.id})">Assign</button></div></div>` : ''}
+ ${o && !closed && a.status !== 'CORRECTION_REQUIRED' ? `<div class="card"><h4>Decision</h4><textarea id="rm" placeholder="Remarks (required for reject / correction)"></textarea><div class="row"><button class="ok" onclick="dec(${a.id},'approve')">Approve</button><button class="g" onclick="dec(${a.id},'correction')">Request correction</button><button class="er" onclick="dec(${a.id},'reject')">Reject</button></div></div>` : ''}
+ <div class="card"><h4>Timeline</h4><div class="tl">${a.history.map((h) => `<div>${badge(h.to_s)} <small>${fd(h.ts)} · ${esc(h.by_name || '')}</small><br>${esc(h.remark)}</div>`).join('')}</div></div>`;
+      });
+      const vd = act(async (id, r) => {
+        const remark = r === 'VALID' ? '' : prompt('Remark?') || '';
+        await api(`/docs/${id}/verify`, 'POST', { result: r, remark });
+        detail(curId);
+      });
+      const dec = act(async (id, action) => {
+        await api(`/apps/${id}/decision`, 'POST', { action, remark: $('#rm').value });
+        toast('Done');
+        detail(id);
+      });
+      const asg = act(async (id) => {
+        await api(`/apps/${id}/assign`, 'POST', { officer_id: +$('#of').value });
+        detail(id);
+      });
+      const resub = act(async (id) => {
+        await api(`/apps/${id}/resubmit`, 'POST', { docs: await collect() });
+        detail(id);
+      });
+      const queue = act(async () => {
+        const a = await api('/apps');
+        let s = '';
+        if (me.role !== 'officer') {
+          const t = await api('/stats'),
+            us = await api('/admin/users'),
+            mx = Math.max(1, ...t.byStatus.map((x) => x.n));
+          s = `<div class="grid"><div class="stat"><b>${t.citizens}</b>Citizens</div><div class="stat"><b>${t.officers}</b>Officers</div><div class="stat"><b>${a.length}</b>Applications</div></div><br><div class="card"><h4>Applications by status</h4>${t.byStatus.map((x) => `<div class="row"><small style="width:170px">${x.k}</small><div class="bar" style="width:${(x.n / mx) * 60}%"></div> ${x.n}</div>`).join('')}</div>
+ <div class="card"><h4>Staff accounts</h4><div class="row"><input id="un" placeholder="Name" style="width:auto"><input id="ue" placeholder="Email" style="width:auto"><input id="up" type="password" placeholder="Password (8+)" style="width:auto"><select id="ur" style="width:auto"><option value="officer">Officer</option>${me.role === 'admin' ? '<option value="dept_admin">Dept admin</option><option value="admin">Super admin</option>' : ''}</select><button onclick="mkUser()">Create</button></div><div class="tw"><table>${us.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${x.role}</td><td>${x.active ? 'Active' : 'Disabled'}</td><td>${me.role === 'admin' && x.id !== me.id ? `<button class="g" onclick="tg(${x.id})">${x.active ? 'Deactivate' : 'Activate'}</button>` : ''}</td></tr>`).join('')}</table></div></div>
+ <div class="card tw"><h4>Recent audit log</h4><table>${t.audit.map((x) => `<tr><td>${fd(x.ts)}</td><td>${esc(x.who || '-')}</td><td>${esc(x.action)}</td><td>${esc(x.detail)}</td></tr>`).join('')}</table></div>`;
+        }
+        m.innerHTML =
+          s +
+          (me.role === 'officer' ? '<h3>Assigned to me</h3>' : '<h3>All applications</h3>') +
+          table(a);
+      });
+      const mkUser = act(async () => {
+        await api('/admin/users', 'POST', {
+          name: $('#un').value,
+          email: $('#ue').value,
+          password: $('#up').value,
+          role: $('#ur').value,
+        });
+        toast('Account created');
+        queue();
+      });
+      const tg = act(async (id) => {
+        await api(`/admin/users/${id}/toggle`, 'POST');
+        queue();
+      });
+      const notifs = act(async () => {
+        const n = await api('/notifs');
+        await api('/notifs/read', 'POST');
+        go('#/alerts');
+        m.innerHTML = `<div class="card"><h3>Notifications</h3>${n.map((x) => `<p>${x.read ? '' : '🔵 '}<a href="#" onclick="detail(${x.app_id});return false">${esc(x.msg)}</a><br><small>${fd(x.ts)}</small></p>`).join('') || 'No notifications.'}</div>`;
+      });
+      boot();
+    </script>
+  </body>
+</html>
